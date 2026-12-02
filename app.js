@@ -385,7 +385,10 @@
     const wasSpeaking = stopAllSpeech();
 
     const rate = speedOverride || state.settings.speechRate || 0.95;
-    let viVoices = getVietnameseVoices();
+    const isEn = state.settings.learningLang === "en";
+    let viVoices = isEn
+      ? (("speechSynthesis" in window ? (window.speechSynthesis.getVoices() || []).filter(v => (v.lang || "").toLowerCase().startsWith("en")) : []))
+      : getVietnameseVoices();
 
     if (viVoices.length === 0) {
       if (state.settings.provider === "openai" && state.settings.apiKey) {
@@ -827,6 +830,7 @@
       const context = {
         level: state.level,
         personaId: state.personaId,
+        learningLang: state.settings.learningLang || "vi",
         scenarioId: state.scenarioId
       };
 
@@ -1079,10 +1083,13 @@
 
     const targetIdx = picState.order[picState.index % picState.order.length];
     const target = topic.items[targetIdx];
+    const isEn = state.settings.learningLang === "en";
     const isAlphabet = topic.id === "alphabet";
-    const promptTitle = isAlphabet
-      ? "Which Vietnamese letter & word matches this picture?"
-      : "What is this in Vietnamese?";
+    const promptTitle = isEn
+      ? "Từ tiếng Anh nào ứng với hình này?"
+      : (isAlphabet
+        ? "Which Vietnamese letter & word matches this picture?"
+        : "What is this in Vietnamese?");
 
     stage.innerHTML = "";
     const card = document.createElement("div");
@@ -1092,19 +1099,20 @@
       <div class="pic-illustration" aria-label="${escapeHtml(target.en)}">${target.emoji}</div>
       <h3>${promptTitle}</h3>
       <div class="pic-hint-row">
-        <span class="level-chip">Meaning: ${escapeHtml(target.en)}</span>
-        <button class="audio-btn pic-listen-hint" type="button">🔊 Audio Hint</button>
-        <button class="audio-btn pic-slow-hint" type="button">🐢 Slow</button>
+        <span class="level-chip">${isEn ? "Nghĩa: " + escapeHtml(target.vi) : "Meaning: " + escapeHtml(target.en)}</span>
+        <button class="audio-btn pic-listen-hint" type="button">🔊 ${isEn ? "Nghe gợi ý" : "Audio Hint"}</button>
+        <button class="audio-btn pic-slow-hint" type="button">🐢 ${isEn ? "Chậm" : "Slow"}</button>
       </div>
       <div id="picAnswerArea" style="width:100%"></div>
       <div class="pic-feedback ${picState.answered ? "" : "hidden"}" id="picFeedbackBox"></div>
       <div class="pic-hint-row">
-        <button class="btn btn-primary ${picState.answered ? "" : "hidden"}" id="picNextBtn" type="button">Next Picture →</button>
+        <button class="btn btn-primary ${picState.answered ? "" : "hidden"}" id="picNextBtn" type="button">${isEn ? "Hình tiếp theo →" : "Next Picture →"}</button>
       </div>
     `;
 
-    card.querySelector(".pic-listen-hint").addEventListener("click", () => speakVietnamese(target.speak || target.vi));
-    card.querySelector(".pic-slow-hint").addEventListener("click", () => speakVietnamese(target.speak || target.vi, 0.7));
+    const speakTarget = isEn ? target.en : (target.speak || target.vi);
+    card.querySelector(".pic-listen-hint").addEventListener("click", () => speakVietnamese(speakTarget));
+    card.querySelector(".pic-slow-hint").addEventListener("click", () => speakVietnamese(speakTarget, 0.7));
 
     const ansArea = card.querySelector("#picAnswerArea");
     const fbBox = card.querySelector("#picFeedbackBox");
@@ -1116,7 +1124,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "pic-option-btn";
-        btn.textContent = isAlphabet ? `${opt.letter} — ${opt.vi}` : opt.vi;
+        btn.textContent = isEn ? opt.en : (isAlphabet ? `${opt.letter} — ${opt.vi}` : opt.vi);
         btn.disabled = picState.answered;
 
         if (picState.answered) {
@@ -1134,12 +1142,16 @@
           if (isRight) {
             picState.score += 1;
             picState.streak += 1;
-            picState.lastFeedback = `✅ Exact! <strong>${escapeHtml(target.vi)}</strong> (${escapeHtml(target.en)}). ${escapeHtml(target.tip)}`;
+            picState.lastFeedback = isEn
+              ? `✅ Chính xác! <strong>${escapeHtml(target.en)}</strong> (${escapeHtml(target.vi)}).`
+              : `✅ Exact! <strong>${escapeHtml(target.vi)}</strong> (${escapeHtml(target.en)}). ${escapeHtml(target.tip)}`;
           } else {
             picState.streak = 0;
-            picState.lastFeedback = `❌ That picture is <strong>${escapeHtml(target.vi)}</strong> (${escapeHtml(target.en)}). ${escapeHtml(target.tip)}`;
+            picState.lastFeedback = isEn
+              ? `❌ Đáp án đúng là <strong>${escapeHtml(target.en)}</strong> (${escapeHtml(target.vi)}).`
+              : `❌ That picture is <strong>${escapeHtml(target.vi)}</strong> (${escapeHtml(target.en)}). ${escapeHtml(target.tip)}`;
           }
-          speakVietnamese(target.speak || target.vi);
+          speakVietnamese(speakTarget);
           renderPictureSection();
         });
         optGrid.appendChild(btn);
@@ -1264,7 +1276,16 @@
     $("openSettingsFromCard").addEventListener("click", () => switchView("settings"));
     $("toggleSidebarBtn").addEventListener("click", () => $("sidebar").classList.toggle("open"));
 
-    // Level & Persona
+    // Learning Language, Level & Persona
+    if ($("learningLangSelect")) {
+      $("learningLangSelect").value = state.settings.learningLang || "vi";
+      $("learningLangSelect").addEventListener("change", (e) => {
+        state.settings.learningLang = e.target.value;
+        saveState();
+        if (typeof renderPictureView === "function") renderPictureView();
+        renderChat();
+      });
+    }
     $("levelSelect").addEventListener("change", (e) => {
       state.level = e.target.value;
       saveState();
