@@ -218,6 +218,108 @@
       };
     }
 
+    // Rich, contextual Daily Small Talk handler
+    if (scenarioId === "small_talk") {
+      if (/\b(làm|công việc|nghề|luật sư|kỹ sư|giáo viên|bác sĩ|sinh viên|học sinh|nhân viên)\b/iu.test(lower)) {
+        return {
+          replyVi: `Ồ, công việc đó thú vị quá ${endParticle}! Bạn làm nghề này lâu chưa, và bạn có thích công việc của mình không?`,
+          replyEn: "Oh, that job sounds so interesting! Have you been doing this for long, and do you enjoy your work?",
+          note: "Use 'lâu chưa' (for how long) and 'có thích ... không' (do you like...) to keep small talk flowing.",
+          suggestions: [
+            { vi: "Tôi làm được ba năm rồi, rất vui!", en: "I've been doing it for 3 years, very fun!" },
+            { vi: "Đôi khi hơi bận nhưng tôi rất thích.", en: "Sometimes a bit busy, but I really like it." },
+            { vi: "Cuối tuần bạn thường làm gì để thư giãn?", en: "What do you usually do on weekends to relax?" }
+          ]
+        };
+      }
+      if (/\b(nhạc|nghe nhạc|hát|phim|xem phim|đọc sách|du lịch|thể thao|bóng đá|rảnh|sở thích)\b/iu.test(lower)) {
+        return {
+          replyVi: `Tuyệt vời! Mình cũng rất thích điều đó. Bạn thường nghe thể loại nhạc nào hay hay đi đâu vào cuối tuần ${endParticle}?`,
+          replyEn: "Awesome! I really like that too. What kind of music do you usually listen to, or where do you go on weekends?",
+          note: "Use 'thể loại' (genre/type) and 'vào cuối tuần' (on weekends) to sound very natural.",
+          suggestions: [
+            { vi: "Tôi thích nghe nhạc pop và đi cà phê với bạn.", en: "I like listening to pop music and going to cafes with friends." },
+            { vi: "Cuối tuần tôi hay đi dạo hoặc xem phim.", en: "On weekends I often go for a walk or watch movies." },
+            { vi: "Bạn có thích đi du lịch Việt Nam không?", en: "Do you like traveling in Vietnam?" }
+          ]
+        };
+      }
+      if (/\b(phở|bún|cơm|bánh mì|cà phê|trà|ăn|uống|món)\b/iu.test(lower)) {
+        return {
+          replyVi: `Nghe ngon quá! Ở Việt Nam có rất nhiều món ngon. Ngoài món đó ra, bạn đã thử bánh mì hay bún chả chưa ${endParticle}?`,
+          replyEn: "Sounds delicious! Vietnam has so many great dishes. Besides that, have you tried banh mi or bun cha yet?",
+          note: "'Đã ... chưa?' means 'Have you ... yet?' — super useful for talking about food and experiences.",
+          suggestions: [
+            { vi: "Tôi thử bánh mì rồi, ngon lắm!", en: "I tried banh mi already, it's delicious!" },
+            { vi: "Tôi chưa thử bún chả, bạn giới thiệu nhé!", en: "I haven't tried bun cha yet, please recommend!" },
+            { vi: "Bạn thích ăn cay không?", en: "Do you like eating spicy food?" }
+          ]
+        };
+      }
+      if (/\b(gia đình|bố|mẹ|anh|chị|em|bạn bè|quê|nước|thành phố)\b/iu.test(lower)) {
+        return {
+          replyVi: `Gia đình và quê hương luôn là chủ đề rất ấm áp! Thành phố của bạn thời tiết dạo này thế nào ${endParticle}?`,
+          replyEn: "Family and hometown are always such a warm topic! How is the weather in your city lately?",
+          note: "'Dạo này' means 'lately / these days', and 'thế nào' means 'how'.",
+          suggestions: [
+            { vi: "Dạo này trời mát mẻ và rất dễ chịu.", en: "Lately the weather is cool and very pleasant." },
+            { vi: "Gia đình tôi có bốn người.", en: "There are four people in my family." },
+            { vi: "Tôi rất nhớ đồ ăn ở quê nhà.", en: "I really miss the food in my hometown." }
+          ]
+        };
+      }
+
+      const turnIndex = (history ? history.length : 0) % 5;
+      const smallTalkPool = [
+        {
+          replyVi: `Thú vị thật đấy! Nhân tiện, bạn thích nhất món ăn Việt Nam nào, hay bạn muốn thử món gì sắp tới ${endParticle}?`,
+          replyEn: "That's really interesting! By the way, what is your favorite Vietnamese food, or what do you want to try next?",
+          note: analysis.mistakes.length > 0 ? "Review the highlighted corrections above!" : "Great sentence! Your tones and grammar look clean.",
+          suggestions: [
+            { vi: "Tôi thích nhất là phở bò và cà phê sữa đá.", en: "My favorites are beef pho and iced milk coffee." },
+            { vi: "Tôi muốn thử nấu món Việt Nam ở nhà.", en: "I want to try cooking Vietnamese food at home." }
+          ]
+        },
+        {
+          replyVi: `Hay quá ${endParticle}! Cuối tuần này bạn có dự định gì chưa — đi chơi, nghỉ ngơi hay học tiếng Việt?`,
+          replyEn: "Nice! Do you have any plans for this weekend — going out, resting, or studying Vietnamese?",
+          note: "'Dự định' means 'plan/intention'. Try answering with 'Tôi định...' (I plan to...).",
+          suggestions: [
+            { vi: "Cuối tuần này tôi định đi uống cà phê với bạn.", en: "This weekend I plan to get coffee with friends." },
+            { vi: "Tôi sẽ ở nhà nghỉ ngơi và xem phim.", en: "I'll stay home, rest, and watch movies." }
+          ]
+        },
+        {
+          replyVi: `Tuyệt! Nếu có dịp đến Việt Nam, bạn muốn đi Hà Nội, Đà Nẵng hay Thành phố Hồ Chí Minh ${endParticle}?`,
+          replyEn: "Awesome! If you have a chance to visit Vietnam, would you like to go to Hanoi, Da Nang, or Ho Chi Minh City?",
+          note: "'Nếu có dịp' means 'If I have the chance'.",
+          suggestions: [
+            { vi: "Tôi muốn đi Đà Nẵng vì có biển rất đẹp.", en: "I want to go to Da Nang because it has a beautiful beach." },
+            { vi: "Tôi thích không khí cổ kính ở Hà Nội.", en: "I like the historic atmosphere in Hanoi." }
+          ]
+        },
+        {
+          replyVi: `Mình hiểu rồi! Một ngày bình thường của bạn bắt đầu lúc mấy giờ, và bạn hay làm gì vào buổi sáng ${endParticle}?`,
+          replyEn: "I see! What time does your typical day start, and what do you usually do in the morning?",
+          note: "Use 'lúc mấy giờ' to ask 'at what time'.",
+          suggestions: [
+            { vi: "Tôi thức dậy lúc 7 giờ sáng và uống cà phê.", en: "I wake up at 7 AM and drink coffee." },
+            { vi: "Buổi sáng tôi hay tập thể dục rồi đi làm.", en: "In the morning I often exercise then go to work." }
+          ]
+        },
+        {
+          replyVi: `Cố lên nhé! Bạn thấy phần nào của tiếng Việt thú vị nhất — phát âm, từ vựng hay 6 thanh điệu ${endParticle}?`,
+          replyEn: "Keep it up! What part of Vietnamese do you find most interesting — pronunciation, vocabulary, or the 6 tones?",
+          note: "'Thú vị nhất' means 'most interesting'.",
+          suggestions: [
+            { vi: "6 thanh điệu hơi khó nhưng rất thú vị!", en: "The 6 tones are a bit hard but very interesting!" },
+            { vi: "Tôi thích học từ vựng qua hình ảnh.", en: "I like learning vocabulary through pictures." }
+          ]
+        }
+      ];
+      return smallTalkPool[turnIndex];
+    }
+
     // Scenario-aware fallback reply
     const scenarioReplies = {
       small_talk: {

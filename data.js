@@ -376,6 +376,120 @@
         { emoji: "💧", vi: "Nước lọc", speak: "chai nước lọc", en: "Bottled water", letter: "N", tip: "'Ươ' vowel glide in 'nước'." },
         { emoji: "🍰", vi: "Bánh ngọt", speak: "miếng bánh ngọt", en: "Sweet cake", letter: "B", tip: "'Ngọt' means sweet!" }
       ]
+    },
+    {
+      id: "flags",
+      icon: "🏳️",
+      title: "Country Flags",
+      viTitle: "Quốc kỳ các nước",
+      description: "Learn country names in Vietnamese & English with world flags!",
+      items: [
+        { emoji: "🇻🇳", vi: "Việt Nam", speak: "Việt Nam", en: "Vietnam", letter: "V", tip: "Quốc gia hình chữ S ở Đông Nam Á." },
+        { emoji: "🇺🇸", vi: "Nước Mỹ", speak: "nước Mỹ", en: "United States", letter: "M", tip: "Also called 'Hoa Kỳ'." },
+        { emoji: "🇬🇧", vi: "Nước Anh", speak: "nước Anh", en: "United Kingdom", letter: "A", tip: "Capital is London (Luân Đôn)." },
+        { emoji: "🇯🇵", vi: "Nhật Bản", speak: "Nhật Bản", en: "Japan", letter: "NH", tip: "Land of the Rising Sun (Đất nước mặt trời mọc)." },
+        { emoji: "🇰🇷", vi: "Hàn Quốc", speak: "Hàn Quốc", en: "South Korea", letter: "H", tip: "Famous for K-pop and kimchi." },
+        { emoji: "🇫🇷", vi: "Nước Pháp", speak: "nước Pháp", en: "France", letter: "PH", tip: "Capital is Paris." },
+        { emoji: "🇩🇪", vi: "Nước Đức", speak: "nước Đức", en: "Germany", letter: "Đ", tip: "Use hard 'Đ' at the start." },
+        { emoji: "🇨🇳", vi: "Trung Quốc", speak: "Trung Quốc", en: "China", letter: "TR", tip: "Neighbor to the north of Vietnam." },
+        { emoji: "🇹🇭", vi: "Thái Lan", speak: "Thái Lan", en: "Thailand", letter: "TH", tip: "Famous for Bangkok and Pad Thai." },
+        { emoji: "🇸🇬", vi: "Singapore", speak: "Singapore", en: "Singapore", letter: "S", tip: "The Lion City (Đảo quốc sư tử)." },
+        { emoji: "🇦🇺", vi: "Nước Úc", speak: "nước Úc", en: "Australia", letter: "Ú", tip: "Also called 'Ô-xtrây-li-a'." },
+        { emoji: "🇨🇦", vi: "Canada", speak: "Canada", en: "Canada", letter: "C", tip: "Famous for the maple leaf (lá phong)." },
+        { emoji: "🇧🇷", vi: "Brazil", speak: "Brazil", en: "Brazil", letter: "B", tip: "Famous for football and Carnival." },
+        { emoji: "🇮🇳", vi: "Ấn Độ", speak: "Ấn Độ", en: "India", letter: "Â", tip: "Home of the Taj Mahal." },
+        { emoji: "🇪🇸", vi: "Tây Ban Nha", speak: "Tây Ban Nha", en: "Spain", letter: "T", tip: "Capital is Madrid." },
+        { emoji: "🇮🇹", vi: "Nước Ý", speak: "nước Ý", en: "Italy", letter: "Ý", tip: "Famous for pizza and pasta." },
+        { emoji: "🇷🇺", vi: "Nước Nga", speak: "nước Nga", en: "Russia", letter: "NG", tip: "The largest country in the world." },
+        { emoji: "🇮🇩", vi: "Indonesia", speak: "Indonesia", en: "Indonesia", letter: "I", tip: "Home to Bali." }
+      ]
+    },
+    {
+      id: "family",
+      icon: "👨‍👩‍👧‍👦",
+      title: "Family & People",
+      viTitle: "Gia đình & Con người",
+      description: "Essential family members and people vocabulary.",
+      items: [
+        { emoji: "👨", vi: "Bố / Ba", speak: "bố", en: "Father / Dad", letter: "B", tip: "'Bố' (North) or 'Ba' (South)." },
+        { emoji: "👩", vi: "Mẹ / Má", speak: "mẹ", en: "Mother / Mom", letter: "M", tip: "'Mẹ' (North) or 'Má' (South)." },
+        { emoji: "👴", vi: "Ông", speak: "ông", en: "Grandfather", letter: "Ô", tip: "'Ông nội' (paternal), 'Ông ngoại' (maternal)." },
+        { emoji: "👵", vi: "Bà", speak: "bà", en: "Grandmother", letter: "B", tip: "'Bà nội' / 'Bà ngoại'." },
+        { emoji: "👦", vi: "Em trai", speak: "em trai", en: "Younger brother", letter: "E", tip: "'Em' = younger sibling." },
+        { emoji: "👧", vi: "Em gái", speak: "em gái", en: "Younger sister", letter: "E", tip: "'Gái' = female / girl." },
+        { emoji: "👶", vi: "Em bé", speak: "em bé", en: "Baby", letter: "E", tip: "Cute way to say baby." },
+        { emoji: "👩‍🏫", vi: "Giáo viên", speak: "giáo viên", en: "Teacher", letter: "GI", tip: "'Cô giáo' (female), 'Thầy giáo' (male)." },
+        { emoji: "👨‍⚕️", vi: "Bác sĩ", speak: "bác sĩ", en: "Doctor", letter: "B", tip: "'Sĩ' has thanh ngã." },
+        { emoji: "🧑‍🎓", vi: "Sinh viên", speak: "sinh viên", en: "University student", letter: "S", tip: "'Học sinh' is for school students." }
+      ]
+    },
+    {
+      id: "nature",
+      icon: "🌤️",
+      title: "Nature & Weather",
+      viTitle: "Thiên nhiên & Thời tiết",
+      description: "Talk about weather, sky, and nature around you.",
+      items: [
+        { emoji: "☀️", vi: "Mặt trời", speak: "mặt trời", en: "Sun", letter: "M", tip: "'Trời nắng' = sunny weather." },
+        { emoji: "🌧️", vi: "Mưa", speak: "trời mưa", en: "Rain", letter: "M", tip: "'Trời đang mưa' = It is raining." },
+        { emoji: "💨", vi: "Gió", speak: "gió", en: "Wind", letter: "GI", tip: "'Gió mát' = cool breeze." },
+        { emoji: "☁️", vi: "Đám mây", speak: "đám mây", en: "Cloud", letter: "M", tip: "'Nhiều mây' = cloudy." },
+        { emoji: "🌙", vi: "Mặt trăng", speak: "mặt trăng", en: "Moon", letter: "M", tip: "Seen at night (ban đêm)." },
+        { emoji: "⭐", vi: "Ngôi sao", speak: "ngôi sao", en: "Star", letter: "NG", tip: "Classifier 'ngôi' for stars." },
+        { emoji: "🌊", vi: "Biển", speak: "biển", en: "Sea / Ocean", letter: "B", tip: "'Đi biển' = go to the beach." },
+        { emoji: "⛰️", vi: "Ngọn núi", speak: "ngọn núi", en: "Mountain", letter: "N", tip: "Classifier 'ngọn' for mountains." },
+        { emoji: "🌳", vi: "Cái cây", speak: "cái cây", en: "Tree", letter: "C", tip: "'Cây xanh' = green tree." },
+        { emoji: "🌸", vi: "Bông hoa", speak: "bông hoa", en: "Flower", letter: "H", tip: "Use 'bông' or 'cành' for flowers." }
+      ]
+    },
+    {
+      id: "home",
+      icon: "🏠",
+      title: "Home & Objects",
+      viTitle: "Đồ vật trong nhà",
+      description: "Everyday items at home using 'cái' or 'chiếc'.",
+      items: [
+        { emoji: "🛏️", vi: "Cái giường", speak: "cái giường", en: "Bed", letter: "GI", tip: "'Đi ngủ' = go to sleep." },
+        { emoji: "🪑", vi: "Cái ghế", speak: "cái ghế", en: "Chair", letter: "GH", tip: "'Gh' is used before e, ê, i." },
+        { emoji: "📺", vi: "Ti vi", speak: "ti vi", en: "Television", letter: "T", tip: "'Xem ti vi' = watch TV." },
+        { emoji: "📱", vi: "Điện thoại", speak: "điện thoại", en: "Phone", letter: "Đ", tip: "'Gọi điện thoại' = make a phone call." },
+        { emoji: "💻", vi: "Máy tính", speak: "máy tính", en: "Computer / Laptop", letter: "M", tip: "'Máy tính xách tay' = laptop." },
+        { emoji: "🔑", vi: "Chìa khóa", speak: "chìa khóa", en: "Key", letter: "CH", tip: "'Mở cửa' = open the door." },
+        { emoji: "🕰️", vi: "Đồng hồ", speak: "đồng hồ", en: "Clock / Watch", letter: "Đ", tip: "'Đồng hồ đeo tay' = wristwatch." },
+        { emoji: "📖", vi: "Quyển sách", speak: "quyển sách", en: "Book", letter: "S", tip: "Classifier 'quyển' or 'cuốn' for books." }
+      ]
+    },
+    {
+      id: "places",
+      icon: "🏙️",
+      title: "Places & City",
+      viTitle: "Địa điểm",
+      description: "Common places around town when asking for directions.",
+      items: [
+        { emoji: "🏫", vi: "Trường học", speak: "trường học", en: "School", letter: "TR", tip: "'Đi học' = go to school." },
+        { emoji: "🏥", vi: "Bệnh viện", speak: "bệnh viện", en: "Hospital", letter: "B", tip: "Where doctors work." },
+        { emoji: "🏪", vi: "Siêu thị", speak: "siêu thị", en: "Supermarket", letter: "S", tip: "'Đi siêu thị' = go to the supermarket." },
+        { emoji: "🏦", vi: "Ngân hàng", speak: "ngân hàng", en: "Bank", letter: "NG", tip: "'Đổi tiền' = exchange money." },
+        { emoji: "🏨", vi: "Khách sạn", speak: "khách sạn", en: "Hotel", letter: "KH", tip: "'Đặt phòng' = book a room." },
+        { emoji: "✈️", vi: "Sân bay", speak: "sân bay", en: "Airport", letter: "S", tip: "'Ra sân bay' = go to the airport." },
+        { emoji: "🏖️", vi: "Bãi biển", speak: "bãi biển", en: "Beach", letter: "B", tip: "Da Nang & Nha Trang have famous beaches." },
+        { emoji: "🏞️", vi: "Công viên", speak: "công viên", en: "Park", letter: "C", tip: "'Đi dạo công viên' = walk in the park." }
+      ]
+    },
+    {
+      id: "clothing",
+      icon: "👕",
+      title: "Clothing",
+      viTitle: "Quần áo",
+      description: "Clothes and accessories you wear every day.",
+      items: [
+        { emoji: "👕", vi: "Áo phông", speak: "áo phông", en: "T-shirt", letter: "Á", tip: "'Áo thun' in Southern Vietnam." },
+        { emoji: "👖", vi: "Quần dài", speak: "quần dài", en: "Pants / Trousers", letter: "QU", tip: "'Quần bò' = jeans." },
+        { emoji: "👗", vi: "Cái váy", speak: "cái váy", en: "Dress / Skirt", letter: "V", tip: "'Mặc váy' = wear a dress." },
+        { emoji: "👟", vi: "Đôi giày", speak: "đôi giày", en: "Shoes", letter: "GI", tip: "'Đôi' = a pair of." },
+        { emoji: "🧢", vi: "Cái mũ", speak: "cái mũ", en: "Cap / Hat", letter: "M", tip: "'Nón' in Southern Vietnam." },
+        { emoji: "👓", vi: "Cái kính", speak: "cái kính", en: "Glasses", letter: "K", tip: "'Kính râm' = sunglasses." }
+      ]
     }
   ];
 

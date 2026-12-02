@@ -334,13 +334,14 @@
   }
 
   async function speakWithGoogleTtsFallback(clean, rate) {
+    const tl = state.settings.learningLang === "en" ? "en" : "vi";
     const chunks = splitIntoSpeechChunks(clean, 180);
     $("speechStatus").textContent = "🔊 Speaking (Online AI Voice)...";
     for (const chunk of chunks) {
       const urls = [
-        `https://translate.googleapis.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(chunk)}&tl=vi&client=gtx`,
-        `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(chunk)}&tl=vi&client=tw-ob`,
-        `https://code.responsivevoice.org/getvoice.php?t=${encodeURIComponent(chunk)}&tl=vi&sv=g1&vn=&pitch=0.5&rate=0.5&vol=1`
+        `https://translate.googleapis.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(chunk)}&tl=${tl}&client=gtx`,
+        `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(chunk)}&tl=${tl}&client=tw-ob`,
+        `https://code.responsivevoice.org/getvoice.php?t=${encodeURIComponent(chunk)}&tl=${tl}&sv=g1&vn=&pitch=0.5&rate=0.5&vol=1`
       ];
       let played = false;
       for (const url of urls) {
