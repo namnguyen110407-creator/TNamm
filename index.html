@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VietTutor AI — Vietnamese AI Tutor & Mistake Coach</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🇻🇳</div>
+        <div>
+          <h1>VietTutor AI</h1>
+          <p>Vietnamese Coach for Foreigners</p>
+        </div>
+      </div>
+
+      <!-- AI Engine Status Card -->
+      <div class="engine-card" id="engineStatusCard">
+        <div class="engine-card-row">
+          <span class="status-dot" id="engineDot"></span>
+          <span class="engine-label" id="engineLabel">Smart Offline Tutor</span>
+        </div>
+        <button class="link-btn" id="openSettingsFromCard" type="button">Configure API Key</button>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="nav-tabs" aria-label="Main sections">
+        <button class="nav-tab active" data-view="chat" type="button">
+          <span class="nav-icon">💬</span>
+          <span>AI Tutor Chat</span>
+        </button>
+        <button class="nav-tab" data-view="pictures" type="button">
+          <span class="nav-icon">🖼️</span>
+          <span>Picture Guess</span>
+        </button>
+        <button class="nav-tab" data-view="notebook" type="button">
+          <span class="nav-icon">📓</span>
+          <span>Mistake Notebook</span>
+          <span class="badge-count" id="mistakeCountBadge">0</span>
+        </button>
+        <button class="nav-tab" data-view="tones" type="button">
+          <span class="nav-icon">🎵</span>
+          <span>6 Tones &amp; Alphabet</span>
+        </button>
+        <button class="nav-tab" data-view="settings" type="button">
+          <span class="nav-icon">⚙️</span>
+          <span>AI &amp; Voice Settings</span>
+        </button>
+      </nav>
+
+      <!-- Tutor Persona & Level -->
+      <div class="sidebar-section">
+        <label class="sidebar-label" for="levelSelect">Learner Level</label>
+        <select id="levelSelect" class="sidebar-select">
+          <option value="A1">A1 — Beginner (Simple + English hints)</option>
+          <option value="A2">A2 — Elementary (Daily conversation)</option>
+          <option value="B1">B1 — Intermediate (Natural Vietnamese)</option>
+        </select>
+
+        <label class="sidebar-label" for="personaSelect">AI Tutor</label>
+        <select id="personaSelect" class="sidebar-select">
+          <option value="linh">Cô Linh (Female Vietnamese Voice)</option>
+          <option value="minh">Thầy Minh (Male Vietnamese Voice)</option>
+        </select>
+        <p class="hint-text" id="personaVoiceNote"></p>
+      </div>
+
+      <!-- Scenarios -->
+      <div class="sidebar-section scenarios-section">
+        <div class="sidebar-label-row">
+          <span class="sidebar-label">Practice Scenarios</span>
+        </div>
+        <div class="scenario-list" id="scenarioList"></div>
+      </div>
+
+      <!-- Progress Summary -->
+      <div class="sidebar-footer">
+        <div class="stat-pill">
+          <span class="stat-value" id="statMessages">0</span>
+          <span class="stat-title">Messages</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value" id="statAccuracy">100%</span>
+          <span class="stat-title">Accuracy</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <!-- Mobile Header -->
+      <header class="mobile-header">
+        <button class="icon-btn" id="toggleSidebarBtn" type="button" aria-label="Toggle menu">☰</button>
+        <span class="mobile-title">VietTutor AI</span>
+        <span class="mobile-mode-pill" id="mobileModePill">Offline AI</span>
+      </header>
+
+      <!-- VIEW 1: CHAT -->
+      <section class="view active" id="view-chat">
+        <header class="chat-header">
+          <div>
+            <div class="chat-title-row">
+              <h2 id="activeScenarioTitle">Daily Small Talk</h2>
+              <span class="level-chip" id="activeLevelChip">A1</span>
+            </div>
+            <p class="chat-subtitle" id="activeScenarioDesc">Practice greetings, introductions, and everyday politeness.</p>
+          </div>
+          <div class="chat-actions">
+            <div class="dropdown-wrap">
+              <button class="btn btn-secondary" id="tryMistakeBtn" type="button" title="Test how the AI detects and explains mistakes">
+                ✨ Try Sample Mistake
+              </button>
+              <div class="sample-menu hidden" id="sampleMistakeMenu"></div>
+            </div>
+            <button class="btn btn-ghost" id="resetChatBtn" type="button">↻ New Chat</button>
+          </div>
+        </header>
+
+        <div class="voice-banner hidden" id="voiceAlertBanner" role="status">
+          <span>
+            🔊 <strong>Using Online Vietnamese AI Voice</strong> (no local <code>vi-VN</code> voice in this browser). For offline natural voices, open in Microsoft Edge.
+          </span>
+          <button class="link-btn" id="dismissVoiceBannerBtn" type="button">Dismiss</button>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+        <!-- Suggestion Chips -->
+        <div class="suggestions-bar" id="suggestionsBar"></div>
+
+        <!-- Input Area -->
+        <footer class="composer-wrap">
+          <div class="composer-tools">
+            <button class="tool-chip active" id="autoSpeakToggleBtn" type="button" title="Automatically speak AI tutor replies aloud">
+              🔊 Auto-Voice: <strong id="autoSpeakStateText">ON</strong>
+            </button>
+            <button class="tool-chip" id="telexToggleBtn" type="button" title="Convert Telex keystrokes like 'aa' -> 'â', 'as' -> 'á'">
+              ⌨️ Telex: <strong id="telexStateText">OFF</strong>
+            </button>
+            <button class="tool-chip" id="charBarToggleBtn" type="button">
+              🔤 Vietnamese Keys
+            </button>
+            <button class="tool-chip" id="micBtn" type="button" title="Speak Vietnamese using your microphone">
+              🎙️ Speak
+            </button>
+            <span class="speech-status" id="speechStatus"></span>
+          </div>
+
+          <div class="viet-char-bar hidden" id="vietCharBar" aria-label="Vietnamese characters and tones"></div>
+
+          <form class="composer-form" id="chatForm">
+            <textarea
+              id="chatInput"
+              rows="2"
+              placeholder="Type in Vietnamese (or try 'toi la khoe', 'mot ca phe' to see mistake correction)..."
+              autocomplete="off"
+            ></textarea>
+            <button class="btn btn-primary send-btn" id="sendBtn" type="submit">
+              Send ↵
+            </button>
+          </form>
+        </footer>
+      </section>
+
+      <!-- VIEW 1B: PICTURE GUESS -->
+      <section class="view" id="view-pictures">
+        <header class="view-header">
+          <div>
+            <h2>Look &amp; Guess Vietnamese (Nhìn Hình Đoán Chữ)</h2>
+            <p id="picTopicDesc">Learn Vietnamese letters and themed vocabulary visually with instant audio.</p>
+          </div>
+          <div class="view-header-actions">
+            <span class="level-chip" id="picScorePill">Score: 0 / 0 • Streak: 0</span>
+          </div>
+        </header>
+
+        <div class="filter-row" id="picTopicRow"></div>
+
+        <div class="pic-mode-bar">
+          <button class="filter-chip active" data-pic-mode="quiz_choice" type="button">🎯 Guess (4 Choices)</button>
+          <button class="filter-chip" data-pic-mode="quiz_type" type="button">⌨️ Guess (Type Word)</button>
+          <button class="filter-chip" data-pic-mode="explore" type="button">👀 Explore All Cards</button>
+        </div>
+
+        <div class="pic-quiz-stage" id="picQuizStage"></div>
+        <div class="pic-grid hidden" id="picExploreGrid"></div>
+      </section>
+
+      <!-- VIEW 2: MISTAKE NOTEBOOK -->
+      <section class="view" id="view-notebook">
+        <header class="view-header">
+          <div>
+            <h2>Mistake Notebook (Sổ tay lỗi sai)</h2>
+            <p>Every grammar, tone, word-order, or classifier mistake from your chats is saved here for review.</p>
+          </div>
+          <div class="view-header-actions">
+            <button class="btn btn-secondary" id="startDrillBtn" type="button">🎯 Practice Mistakes</button>
+            <button class="btn btn-ghost" id="clearNotebookBtn" type="button">Clear All</button>
+          </div>
+        </header>
+
+        <div class="filter-row" id="notebookFilters">
+          <button class="filter-chip active" data-cat="all" type="button">All</button>
+          <button class="filter-chip" data-cat="tone_diacritics" type="button">Tones &amp; Diacritics</button>
+          <button class="filter-chip" data-cat="grammar" type="button">Grammar</button>
+          <button class="filter-chip" data-cat="word_order" type="button">Word Order</button>
+          <button class="filter-chip" data-cat="classifier" type="button">Classifiers</button>
+          <button class="filter-chip" data-cat="vocabulary" type="button">Vocabulary</button>
+          <button class="filter-chip" data-cat="politeness" type="button">Politeness</button>
+        </div>
+
+        <div class="drill-panel hidden" id="drillPanel"></div>
+        <div class="notebook-grid" id="notebookList"></div>
+      </section>
+
+      <!-- VIEW 3: 6 TONES & ALPHABET LAB -->
+      <section class="view" id="view-tones">
+        <header class="view-header">
+          <div>
+            <h2>6 Vietnamese Tones &amp; Special Letters</h2>
+            <p>Click any tone or letter to hear Vietnamese pronunciation and practice minimal pairs.</p>
+          </div>
+        </header>
+
+        <div class="tones-grid" id="tonesGrid"></div>
+
+        <div class="section-divider">
+          <h3>Special Vietnamese Letters &amp; Digraphs</h3>
+          <p>Letters that often confuse English speakers — click to hear examples.</p>
+        </div>
+        <div class="alphabet-grid" id="alphabetGrid"></div>
+      </section>
+
+      <!-- VIEW 4: SETTINGS -->
+      <section class="view" id="view-settings">
+        <header class="view-header">
+          <div>
+            <h2>AI Tutor &amp; Voice Settings</h2>
+            <p>Use the built-in Smart Offline Tutor immediately, or connect a Gemini / OpenAI API key for open-ended LLM conversation.</p>
+          </div>
+        </header>
+
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>🤖 AI Provider Mode</h3>
+            <div class="form-group">
+              <label for="providerSelect">Tutor Engine</label>
+              <select id="providerSelect">
+                <option value="offline">Built-in Smart Offline Tutor (No API key needed)</option>
+                <option value="gemini">Google Gemini API (Recommended Live AI)</option>
+                <option value="openai">OpenAI / Compatible Chat Completions API</option>
+              </select>
+            </div>
+
+            <div id="apiFields" class="hidden">
+              <div class="form-group">
+                <label for="apiKeyInput">API Key (Stored locally in your browser)</label>
+                <input type="password" id="apiKeyInput" placeholder="Paste your Gemini or OpenAI API key..." />
+              </div>
+
+              <div class="form-group">
+                <label for="modelInput">Model Name</label>
+                <input type="text" id="modelInput" placeholder="e.g. gemini-2.5-flash or gpt-4o-mini" />
+              </div>
+
+              <div class="form-group" id="baseUrlGroup">
+                <label for="baseUrlInput">API Base URL (OpenAI-compatible only)</label>
+                <input type="text" id="baseUrlInput" placeholder="https://api.openai.com/v1" />
+              </div>
+            </div>
+
+            <div class="settings-actions">
+              <button class="btn btn-primary" id="saveSettingsBtn" type="button">Save Settings</button>
+              <button class="btn btn-secondary" id="testConnectionBtn" type="button">Test AI Connection</button>
+            </div>
+            <p class="settings-feedback" id="settingsFeedback"></p>
+          </div>
+
+          <div class="settings-card">
+            <h3>🔊 Voice &amp; Learning Preferences</h3>
+            <div class="form-group">
+              <label for="voiceSelect">Vietnamese Voice (from Windows / Browser)</label>
+              <select id="voiceSelect"></select>
+              <p class="hint-text" id="voiceStatusText"></p>
+            </div>
+            <div class="settings-actions">
+              <button class="btn btn-secondary" id="testVoiceBtn" type="button">🔊 Test Vietnamese Voice</button>
+            </div>
+            <div class="form-group">
+              <label for="speechRateRange">Speaking Speed: <strong id="speechRateVal">0.95x</strong></label>
+              <input type="range" id="speechRateRange" min="0.6" max="1.2" step="0.05" value="0.95" />
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="autoSpeakCheck" checked />
+              <span>Automatically read AI tutor replies aloud</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="showTranslationsCheck" checked />
+              <span>Show English translations below Vietnamese replies</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="darkModeCheck" />
+              <span>Dark Mode</span>
+            </label>
+            <p class="hint-text">
+              Tip: On Windows 10/11, if no Vietnamese voice appears, open <em>Windows Settings → Time &amp; Language → Speech</em> and add <strong>Vietnamese</strong> voice pack, or use Microsoft Edge which includes natural Vietnamese voices automatically.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="analyzer.js"></script>
+  <script src="tutor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
